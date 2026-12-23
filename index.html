@@ -7,7 +7,7 @@
 <title>Portfolio Marquee Header</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root { --h: clamp(100px, 15vw, 220px); --speed: 60; }
+  :root { --h: clamp(100px, 11vw, 165px); --speed: 60; }
   body { margin: 0; }
   /* GRADIENT */
   .hero { position: relative; padding-top: 12px; overflow: hidden; background: linear-gradient(to bottom, #44dcea 0%, #35aebb 35%, #3abac8 55%, #ffffff 75%); }
@@ -20,9 +20,9 @@
   .track a:hover, .track a:focus-visible { outline: 4px solid #66FF66; }
   .hero:hover .track, .hero:focus-within .track { animation-play-state: running; }
   /* LOGO: a more negative margin-top moves it up */
-  .brand { position: relative; width: min(900px, 96%); margin: -7% auto 0; padding-bottom: 20px; text-align: center; pointer-events: none; }
+  .brand { position: relative; width: min(620px, 96%); margin: -4% auto 0; padding-bottom: 20px; text-align: center; pointer-events: none; }
   .logo { display: block; width: 100%; }
-  .date { position: relative; margin: -6% 0 0; font: 500 clamp(14px, 2vw, 28px) Poppins, sans-serif; color: #555; }
+  .date { position: relative; margin: -1% 0 0; font: 500 clamp(14px, 2vw, 28px) Poppins, sans-serif; color: #555; }
   @keyframes move { to { transform: translateX(-50%); } }
   /* MOBILE */
   @media (hover: none) {
