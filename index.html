@@ -17,19 +17,19 @@
   /* TILES: trims the shadow baked into each PNG */
   .track a { flex: none; overflow: hidden; margin-right: calc(var(--h) * .09); border-radius: calc(var(--h) * .07); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
   .track img { display: block; height: calc(var(--h) * 1.408); margin: calc(var(--h) * -.19) calc(var(--h) * -.206) calc(var(--h) * -.218) calc(var(--h) * -.202); }
-  .track a:hover, .track a:focus-visible { outline: 3px solid #fff; }
+  .track a:hover, .track a:focus-visible { outline: 4px solid #66FF66; }
   .hero:hover .track, .hero:focus-within .track { animation-play-state: running; }
   /* LOGO: a more negative margin-top moves it up */
   .brand { position: relative; width: min(900px, 96%); margin: -7% auto 0; padding-bottom: 20px; text-align: center; pointer-events: none; }
   .logo { display: block; width: 100%; }
-  .date { margin: 8px 0 0; font: 500 clamp(14px, 2vw, 28px) Poppins, sans-serif; color: #555; }
+  .date { position: relative; margin: -6% 0 0; font: 500 clamp(14px, 2vw, 28px) Poppins, sans-serif; color: #555; }
   @keyframes move { to { transform: translateX(-50%); } }
   /* MOBILE */
   @media (hover: none) {
     .track { animation-play-state: running; }
     .hero:active .track { animation-play-state: paused; }
   }
-  @media (max-width: 600px) { .brand { margin-top: -4%; } }
+  @media (max-width: 600px) { .brand { margin-top: -12%; } }
   @media (prefers-reduced-motion: reduce) {
     .track { animation: none; }
     .row { overflow-x: auto; }
