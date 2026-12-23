@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_top">
+<title>Portfolio Marquee Header</title>
+<style>
+  :root { --bg: #3abac8; --tile: 220px; --speed: 60; }
+  body { margin: 0; }
+  .hero { position: relative; padding: 16px 0; background: var(--bg); overflow: hidden; }
+  .row { overflow: hidden; }
+  .track { display: flex; width: max-content; padding: 10px 0; animation: move 40s linear infinite paused; }
+  .row.reverse .track { animation-direction: reverse; }
+  .track a { margin-right: 20px; }
+  .track img { display: block; height: var(--tile); border-radius: 14px; }
+  .track a:hover img, .track a:focus-visible img { outline: 3px solid #fff; }
+  .hero:hover .track, .hero:focus-within .track { animation-play-state: running; }
+  .logo { display: block; max-width: 40%; margin: 8px auto 0; }
+  @keyframes move { to { transform: translateX(-50%); } }
+  @media (hover: none) {
+    .track { animation-play-state: running; }
+    .hero:active .track { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+    .row { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="row"><div class="track">
+    <a href="https://example.com/project-1"><img src="images/1.jpg" alt="Project 1"></a>
+    <a href="https://example.com/project-2"><img src="images/2.jpg" alt="Project 2"></a>
+    <a href="https://example.com/project-3"><img src="images/3.jpg" alt="Project 3"></a>
+  </div></div>
+
+  <div class="row reverse"><div class="track">
+    <a href="https://example.com/project-4"><img src="images/4.jpg" alt="Project 4"></a>
+    <a href="https://example.com/project-5"><img src="images/5.jpg" alt="Project 5"></a>
+    <a href="https://example.com/project-6"><img src="images/6.jpg" alt="Project 6"></a>
+  </div></div>
+
+  <img class="logo" src="images/logo.png" alt="Project logo">
+</div>
+<script>
+  addEventListener('load', () => {
+    document.querySelectorAll('.track').forEach(track => {
+      const speed = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--speed'));
+      const width = track.scrollWidth;
+      const repeats = Math.ceil(Math.max(screen.width, innerWidth) / width);
+      const links = [...track.children];
+      for (let i = 1; i < repeats * 2; i++) {
+        links.forEach(link => {
+          const copy = link.cloneNode(true);
+          copy.tabIndex = -1;
+          copy.setAttribute('aria-hidden', 'true');
+          track.append(copy);
+        });
+      }
+      track.style.animationDuration = (width * repeats / speed) + 's';
+    });
+  });
+</script>
+</body>
+</html>
