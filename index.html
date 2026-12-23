@@ -5,42 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base target="_top">
 <title>Portfolio Marquee Header</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #3abac8; --tile: 220px; --speed: 60; }
+  :root { --h: clamp(100px, 15vw, 220px); --speed: 60; }
   body { margin: 0; }
-  .hero { position: relative; padding: 16px 0; background: var(--bg); overflow: hidden; }
+  /* GRADIENT */
+  .hero { position: relative; padding-top: 12px; overflow: hidden; background: linear-gradient(to bottom, #44dcea 0%, #35aebb 35%, #3abac8 55%, #ffffff 75%); }
   .row { overflow: hidden; }
-  .track { display: flex; width: max-content; padding: 10px 0; animation: move 40s linear infinite paused; }
+  .track { display: flex; width: max-content; padding: 8px 0; animation: move 40s linear infinite paused; }
   .row.reverse .track { animation-direction: reverse; }
-  .track a { margin-right: 20px; }
-  .track img { display: block; height: var(--tile); border-radius: 14px; }
-  .track a:hover img, .track a:focus-visible img { outline: 3px solid #fff; }
+  /* TILES: trims the shadow baked into each PNG */
+  .track a { flex: none; overflow: hidden; margin-right: calc(var(--h) * .09); border-radius: calc(var(--h) * .07); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  .track img { display: block; height: calc(var(--h) * 1.408); margin: calc(var(--h) * -.19) calc(var(--h) * -.206) calc(var(--h) * -.218) calc(var(--h) * -.202); }
+  .track a:hover, .track a:focus-visible { outline: 3px solid #fff; }
   .hero:hover .track, .hero:focus-within .track { animation-play-state: running; }
-  .logo { display: block; max-width: 40%; margin: 8px auto 0; }
+  /* LOGO: a more negative margin-top moves it up */
+  .brand { position: relative; width: min(900px, 96%); margin: -7% auto 0; padding-bottom: 20px; text-align: center; pointer-events: none; }
+  .logo { display: block; width: 100%; }
+  .date { margin: 8px 0 0; font: 500 clamp(14px, 2vw, 28px) Poppins, sans-serif; color: #555; }
   @keyframes move { to { transform: translateX(-50%); } }
+  /* MOBILE */
   @media (hover: none) {
     .track { animation-play-state: running; }
     .hero:active .track { animation-play-state: paused; }
   }
+  @media (max-width: 600px) { .brand { margin-top: -4%; } }
   @media (prefers-reduced-motion: reduce) {
     .track { animation: none; }
     .row { overflow-x: auto; }
   }
-/* ===== MOBILE RESPONSIVE - added: start ===== */
-.track img { height: clamp(110px, 17vw, 220px); border-radius: clamp(8px, 1.2vw, 14px); }
-.track a { margin-right: clamp(10px, 1.6vw, 20px); }
-
-@media (max-width: 600px) {
-  .hero { padding-top: 8px; }
-  .track { padding: 5px 0; }
-  .logo { width: 100%; max-width: none; margin-top: 0; }
-}
-/* ===== MOBILE RESPONSIVE - added: end ===== */
-  
-/* ===== GRADIENT - added ===== */
-.hero { background: linear-gradient(to bottom, #44dcea 0%, #35aebb 35%, #3abac8 55%, #ffffff 75%); }
-/* ===== GRADIENT - end ===== */
-  
 </style>
 </head>
 <body>
@@ -49,15 +42,23 @@
     <a href="https://example.com/project-1"><img src="images/1.png" alt="Project 1"></a>
     <a href="https://example.com/project-2"><img src="images/2.png" alt="Project 2"></a>
     <a href="https://example.com/project-3"><img src="images/3.png" alt="Project 3"></a>
+    <a href="https://example.com/project-4"><img src="images/4.png" alt="Project 4"></a>
+    <a href="https://example.com/project-5"><img src="images/5.png" alt="Project 5"></a>
   </div></div>
 
   <div class="row reverse"><div class="track">
-    <a href="https://example.com/project-4"><img src="images/4.png" alt="Project 4"></a>
-    <a href="https://example.com/project-5"><img src="images/5.png" alt="Project 5"></a>
     <a href="https://example.com/project-6"><img src="images/6.png" alt="Project 6"></a>
+    <a href="https://example.com/project-7"><img src="images/7.png" alt="Project 7"></a>
+    <a href="https://example.com/project-8"><img src="images/8.png" alt="Project 8"></a>
+    <a href="https://example.com/project-9"><img src="images/9.png" alt="Project 9"></a>
+    <a href="https://example.com/project-10"><img src="images/10.png" alt="Project 10"></a>
+    <a href="https://example.com/project-11"><img src="images/11.png" alt="Project 11"></a>
   </div></div>
 
-  <img class="logo" src="images/logo.png" alt="Project logo">
+  <div class="brand">
+    <img class="logo" src="images/logo.png" alt="Webkinz">
+    <p class="date">Ganz Studios | 2005 – 2016</p>
+  </div>
 </div>
 <script>
   addEventListener('load', () => {
